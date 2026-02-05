@@ -1,0 +1,18 @@
+<div class="container">
+  <h1>QR PWA</h1>
+
+  <button (click)="generateQR()">Generar QR</button>
+  <button (click)="scanQR()">Escanear QR</button>
+
+  <div *ngIf="qrValue">
+    <qrcode [qrdata]="qrValue" [width]="200"></qrcode>
+    <p>{{ qrValue }}</p>
+  </div>
+
+  <video id="video" *ngIf="scannerActive"></video>
+
+  <h3>Códigos guardados</h3>
+  <ul>
+    <li *ngFor="let code of scannedCodes">{{ code }}</li>
+  </ul>
+</div>
